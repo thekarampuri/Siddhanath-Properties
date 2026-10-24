@@ -1,0 +1,425 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: var(--c-green-deep);
+  color: var(--c-ivory);
+  overflow: hidden;
+  padding-top: calc(var(--nav-h) + 2rem);
+  padding-bottom: 7rem;
+}
+
+.bgWrap {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlayGradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 30%, rgba(10, 31, 24, 0.4) 0%, rgba(10, 31, 24, 0.88) 65%, #0a1f18 100%),
+              linear-gradient(180deg, rgba(10, 31, 24, 0.75) 0%, rgba(10, 31, 24, 0.95) 100%);
+}
+
+.blueprintGrid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(197, 163, 103, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 163, 103, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+
+/* Left Column */
+.textColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrowWrap {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.coordTag {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--c-gold-light);
+  opacity: 0.75;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid rgba(197, 163, 103, 0.2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  color: var(--c-ivory);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+}
+
+.goldTitle {
+  background: linear-gradient(135deg, #f7f5ef 0%, #c5a367 50%, #e3caa0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.serifEm {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-gold-light);
+  letter-spacing: 0.01em;
+  display: block;
+  font-size: 0.85em;
+  margin-top: 0.2rem;
+}
+
+.description {
+  font-size: var(--fs-hero-lead);
+  line-height: 1.65;
+  color: rgba(245, 242, 234, 0.8);
+  max-width: 54ch;
+  margin-bottom: 2.75rem;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.primaryCta {
+  box-shadow: 0 12px 36px rgba(197, 163, 103, 0.4);
+}
+
+.secondaryCta {
+  gap: 0.75rem;
+}
+
+/* Right Column: 3D Perspective Card */
+.cardColumn {
+  display: flex;
+  justify-content: center;
+}
+
+.perspectiveWrap {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.card3d {
+  position: relative;
+  border-radius: 18px;
+  padding: 2.25rem;
+  background: rgba(12, 38, 29, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(197, 163, 103, 0.35);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 40px rgba(197, 163, 103, 0.12);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.cardGloss {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+  border-radius: 18px 18px 0 0;
+  pointer-events: none;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.pulseDot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulseCore {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+}
+
+.pulseRing {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: ripple 2s infinite;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.headerLabel {
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--c-gold);
+}
+
+.statusPill {
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0a1f18;
+  background: var(--c-gold-rich);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.cardProjectTitle {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--c-ivory);
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.cardLocation {
+  font-size: 0.875rem;
+  color: rgba(245, 242, 234, 0.7);
+  margin-bottom: 1.75rem;
+}
+
+/* Plot Matrix */
+.plotMatrix {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(197, 163, 103, 0.2);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.matrixGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.miniPlot {
+  background: rgba(23, 61, 50, 0.5);
+  border: 1px solid rgba(197, 163, 103, 0.25);
+  border-radius: 6px;
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.miniPlot:hover {
+  background: rgba(197, 163, 103, 0.2);
+  border-color: var(--c-gold);
+}
+
+.miniPlotNo {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--c-gold-light);
+}
+
+.miniPlotStatus {
+  display: block;
+  font-size: 0.625rem;
+  color: rgba(245, 242, 234, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.15rem;
+}
+
+.roadIndicator {
+  background: rgba(197, 163, 103, 0.12);
+  border-top: 1px dashed rgba(197, 163, 103, 0.4);
+  padding: 0.35rem 0;
+  text-align: center;
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--c-gold);
+}
+
+.specList {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.specItem {
+  text-align: center;
+}
+
+.specVal {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--c-ivory);
+  font-weight: 600;
+}
+
+.specName {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--c-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 0.2rem;
+}
+
+.specDivider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cardFooterBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(197, 163, 103, 0.3);
+  color: var(--c-ivory);
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.cardFooterBtn:hover {
+  background: var(--c-gold);
+  color: #0a1f18;
+  border-color: var(--c-gold);
+}
+
+/* Floating Bottom Bar */
+.bottomBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(197, 163, 103, 0.25);
+  border-bottom: none;
+  background: rgba(10, 31, 24, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1.25rem 0;
+  z-index: 10;
+}
+
+.bottomBarContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.bottomBarItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.barLabel {
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.barVal {
+  font-size: 0.875rem;
+  color: var(--c-ivory);
+  font-weight: 500;
+}
+
+.bottomBarDivider {
+  width: 1px;
+  height: 32px;
+  background: rgba(197, 163, 103, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .cardColumn {
+    justify-content: flex-start;
+  }
+  .bottomBar {
+    display: none;
+  }
+  .hero {
+    padding-bottom: 4rem;
+  }
+}

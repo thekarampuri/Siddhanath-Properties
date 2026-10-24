@@ -1,0 +1,112 @@
+.services {
+  background: var(--c-ivory-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionTitle {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--c-green-deep);
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sectionSubtitle {
+  color: var(--c-muted);
+  max-width: 58ch;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 3.5rem;
+}
+
+.card {
+  padding: 2.75rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(185, 154, 96, 0.25);
+  box-shadow: 0 10px 30px rgba(16, 44, 36, 0.04);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  border-color: var(--c-gold);
+  box-shadow: 0 16px 40px rgba(16, 44, 36, 0.08);
+}
+
+.iconWrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: rgba(23, 61, 50, 0.06);
+  border: 1px solid rgba(185, 154, 96, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-gold);
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card:hover .iconWrap {
+  transform: scale(1.05);
+  background: rgba(23, 61, 50, 0.1);
+}
+
+.cardContent {
+  flex: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--c-ink);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.cardDesc {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--c-muted);
+}
+
+.cardFooter {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(23, 61, 50, 0.08);
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-green);
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.cardLink:hover {
+  color: var(--c-gold);
+  gap: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

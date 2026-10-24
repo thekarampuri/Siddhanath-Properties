@@ -1,0 +1,238 @@
+.owners {
+  background: var(--c-ivory-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--c-green-deep);
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.titleItalic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-gold);
+}
+
+.subtitle {
+  color: var(--c-muted);
+  max-width: 60ch;
+  line-height: 1.65;
+}
+
+/* 2-Column Owners Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.ownerCard {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(197, 163, 103, 0.35);
+  border-radius: 18px;
+  padding: 2.75rem 2.25rem;
+  box-shadow: 0 16px 45px rgba(10, 31, 24, 0.06);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.35s ease;
+}
+
+.ownerCard:hover {
+  border-color: var(--c-gold);
+  box-shadow: 0 24px 60px rgba(10, 31, 24, 0.12);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.avatarInitials {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c-green-deep) 0%, var(--c-green) 100%);
+  color: var(--c-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(10, 31, 24, 0.2);
+}
+
+.avatarBorder {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--c-gold);
+}
+
+.cardEyebrow {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 0.25rem;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--c-green-deep);
+  font-weight: 700;
+}
+
+.cardQuote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--c-ink);
+  background: rgba(197, 163, 103, 0.1);
+  border-left: 3px solid var(--c-gold);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.5rem;
+}
+
+.cardBio {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--c-muted);
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.cardExp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--c-green);
+  margin-bottom: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(23, 61, 50, 0.08);
+}
+
+.expIcon {
+  color: var(--c-gold);
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.callBtn {
+  flex: 1;
+  font-size: 0.75rem;
+  padding: 0.75rem 1rem;
+  min-height: auto;
+}
+
+.waBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25d366;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-sm);
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.waBtn:hover {
+  background: #1eb757;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+}
+
+/* Heritage Banner */
+.heritageBanner {
+  background: var(--c-green-deep);
+  border: 1px solid rgba(197, 163, 103, 0.3);
+  border-radius: 16px;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.heritageContent {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 780px;
+}
+
+.heritageIcon {
+  font-size: 2.25rem;
+}
+
+.heritageTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--c-ivory);
+  margin-bottom: 0.35rem;
+}
+
+.heritageDesc {
+  font-size: 0.875rem;
+  color: rgba(245, 242, 234, 0.7);
+  line-height: 1.6;
+}
+
+.heritageBtn {
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .heritageBanner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
