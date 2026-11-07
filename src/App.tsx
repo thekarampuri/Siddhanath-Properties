@@ -2,11 +2,10 @@ import { FormEvent, ReactNode, useEffect, useState } from "react";
 
 const WA_NUMBER = "919921029149";
 const IMAGE = {
-  hero: "https://images.unsplash.com/photo-1709183702684-c730905fe028?auto=format&fit=crop&w=2200&q=88",
-  road: "https://images.unsplash.com/photo-1646204930391-a94892b91301?auto=format&fit=crop&w=1800&q=85",
-  trees:
-    "https://images.unsplash.com/photo-1706880421943-d7a7348d8bac?auto=format&fit=crop&w=1800&q=85",
-  lane: "https://images.unsplash.com/photo-1676381651912-7117653ed9df?auto=format&fit=crop&w=1800&q=85",
+  hero: "/20260907_121333.jpg",
+  road: "/20260907_121515.jpg.jpeg",
+  trees: "/20260907_121500.jpg.jpeg",
+  lane: "/20260907_121453.jpg.jpeg",
 };
 
 const routes: Record<string, string> = {
@@ -281,11 +280,13 @@ function Footer() {
           </div>
           <div>
             <small>Connect</small>
-            <a href="tel:+919921029149">+91 99210 29149</a>
-            <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noreferrer">
-              WhatsApp
+            <a href="tel:+919921029149" title="Call Rakesh Sanga">
+              Rakesh Sanga: +91 99210 29149
             </a>
-            <Link to="/contact">Office & enquiry</Link>
+            <a href="tel:+919850160159" title="Call Umesh Sanga">
+              Umesh Sanga: +91 98501 60159
+            </a>
+            <Link to="/contact">Office & Location Map</Link>
           </div>
         </div>
       </div>
@@ -1796,6 +1797,137 @@ function Leadership() {
   );
 }
 
+interface ContactLocationItem {
+  id: string;
+  label: string;
+  name: string;
+  address: string;
+  city: string;
+  tag: string;
+  mapQuery: string;
+  googleMapsUrl: string;
+  directionsUrl: string;
+}
+
+const CONTACT_LOCATIONS: ContactLocationItem[] = [
+  {
+    id: "office",
+    label: "Head Office",
+    name: "Siddhanath Properties Head Office",
+    address: "1486, Daji Peth, Near Ram Mandir & Sanga Bond Writer",
+    city: "Solapur, Maharashtra – 413005",
+    tag: "Head Office & Legal Registry",
+    mapQuery: "1486+Daji+Peth+Solapur+Maharashtra+413005",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=1486+Daji+Peth+Solapur+Maharashtra+413005",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=1486+Daji+Peth+Solapur+Maharashtra+413005",
+  },
+  {
+    id: "site",
+    label: "Project Site (Yuvaraj Premium)",
+    name: "Yuvaraj Premium Site Location",
+    address: "Swaminarayan Gurukul Road, Kumbhari–Hotagi Road",
+    city: "Solapur, Maharashtra – 413006 (800m from Akkalkot Highway)",
+    tag: "Sanctioned Plotted Development",
+    mapQuery: "Swaminarayan+Gurukul+Road+Kumbhari+Solapur+Maharashtra",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Swaminarayan+Gurukul+Road+Kumbhari+Solapur+Maharashtra",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Swaminarayan+Gurukul+Road+Kumbhari+Solapur+Maharashtra",
+  },
+];
+
+const DIRECTORS_CONTACT = [
+  {
+    name: "Rakesh Sanga",
+    role: "Director, Land Acquisition & Development",
+    phone: "+91 99210 29149",
+    tel: "919921029149",
+    initials: "RS",
+    specialty: "Site visits, plot dimensions, sanctions & layout bookings",
+  },
+  {
+    name: "Umesh Sanga",
+    role: "Director, Legal Due Diligence & Sanga Bond Writer",
+    phone: "+91 98501 60159",
+    tel: "919850160159",
+    initials: "US",
+    specialty: "7/12 land records, title deeds, documentation & registry",
+  },
+];
+
+function ContactLocationMap() {
+  const [activeId, setActiveId] = useState<string>("office");
+  const activeLoc = CONTACT_LOCATIONS.find((loc) => loc.id === activeId) || CONTACT_LOCATIONS[0];
+
+  return (
+    <div className="contact-map-wrapper">
+      <div className="contact-map-header">
+        <div className="contact-map-tabs" role="tablist">
+          {CONTACT_LOCATIONS.map((loc) => (
+            <button
+              key={loc.id}
+              type="button"
+              role="tab"
+              aria-selected={activeId === loc.id}
+              className={`contact-map-tab ${activeId === loc.id ? "active" : ""}`}
+              onClick={() => setActiveId(loc.id)}
+            >
+              <Icon name="pin" size={13} />
+              <span>{loc.label}</span>
+            </button>
+          ))}
+        </div>
+        <a
+          href={activeLoc.googleMapsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="map-fullscreen-link"
+          title="Open in Google Maps"
+        >
+          <span>Open Full Map</span>
+          <Icon name="arrow" size={12} />
+        </a>
+      </div>
+
+      <div className="contact-map-frame-container">
+        <iframe
+          key={activeLoc.id}
+          title={activeLoc.name}
+          src={`https://maps.google.com/maps?q=${activeLoc.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+          width="100%"
+          height="320"
+          style={{ border: 0 }}
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+          className="contact-map-iframe"
+        />
+      </div>
+
+      <div className="contact-map-meta">
+        <div className="contact-map-address">
+          <span className="contact-map-badge">{activeLoc.tag}</span>
+          <h4>{activeLoc.name}</h4>
+          <p>
+            {activeLoc.address}, {activeLoc.city}
+          </p>
+        </div>
+        <a
+          href={activeLoc.directionsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="map-direction-btn"
+        >
+          <Icon name="pin" size={14} />
+          <span>Get Directions</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function Contact() {
   return (
     <main>
@@ -1807,7 +1939,7 @@ function Contact() {
             <em>clear conversation.</em>
           </>
         }
-        text="Visit our office in Solapur, call us or send an enquiry on WhatsApp."
+        text="Visit our office in Solapur, call our directors directly or send an enquiry on WhatsApp."
       />
       <section className="section contact-page">
         <div className="contact-details reveal">
@@ -1816,31 +1948,48 @@ function Contact() {
           <p>
             Near Ram Mandir & Sanga Bond Writer
             <br />
-            Solapur – 413005
+            Solapur – 413005, Maharashtra
           </p>
-          <div className="direct-links">
-            <a href="tel:+919921029149">
-              <Icon name="phone" />
-              <span>
-                <small>Call</small>+91 99210 29149
-              </span>
-            </a>
-            <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noreferrer">
-              <Icon name="message" />
-              <span>
-                <small>WhatsApp</small>Start a conversation
-              </span>
-            </a>
-          </div>
-          <div className="abstract-map" aria-label="Office location illustration">
-            <span className="map-road a" />
-            <span className="map-road b" />
-            <span className="map-road c" />
-            <div>
-              <Icon name="pin" size={27} />
-              <b>Siddhanath Properties</b>
-              <small>Daji Peth, Solapur</small>
+
+          <div className="contact-directors-block">
+            <span className="contact-block-subtitle">Direct Leadership Contacts</span>
+            <div className="contact-directors-grid">
+              {DIRECTORS_CONTACT.map((director) => (
+                <article className="director-contact-card" key={director.name}>
+                  <div className="director-card-top">
+                    <div className="director-avatar">{director.initials}</div>
+                    <div className="director-info">
+                      <h4>{director.name}</h4>
+                      <span className="director-role">{director.role}</span>
+                    </div>
+                  </div>
+                  <p className="director-specialty">{director.specialty}</p>
+                  <div className="director-actions">
+                    <a href={`tel:+${director.tel}`} className="director-action-btn call-btn">
+                      <Icon name="phone" size={13} />
+                      <span>{director.phone}</span>
+                    </a>
+                    <a
+                      href={`https://wa.me/${director.tel}?text=${encodeURIComponent(
+                        `Hello ${director.name}, I am contacting you regarding Siddhanath Properties.`,
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="director-action-btn wa-btn"
+                      title={`WhatsApp ${director.name}`}
+                    >
+                      <Icon name="message" size={13} />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
+          </div>
+
+          <div className="contact-map-section-block">
+            <span className="contact-block-subtitle">Location Visualization</span>
+            <ContactLocationMap />
           </div>
         </div>
         <div className="enquiry-panel reveal">
