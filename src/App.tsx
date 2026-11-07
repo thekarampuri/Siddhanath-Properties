@@ -1,4 +1,4 @@
-import { FormEvent, ReactNode, useEffect, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 
 const WA_NUMBER = "919921029149";
 const IMAGE = {
@@ -10,12 +10,13 @@ const IMAGE = {
 
 const routes: Record<string, string> = {
   "/": "Home",
-  "/about": "About",
+  "/about": "About Us",
   "/why-us": "Why Us",
   "/projects": "Projects",
   "/projects/yuvaraj-premium": "Yuvaraj Premium",
   "/projects/phase-ii": "Phase II",
-  "/leadership": "Leadership",
+  "/gallery": "Gallery",
+  "/leadership": "Our Directors",
   "/contact": "Contact",
 };
 
@@ -197,6 +198,10 @@ function SectionTitle({
   );
 }
 
+function BrandLogo() {
+  return <img src="/logo-cropped.jpeg" alt="Siddhanath Properties" className="brand-logo" />;
+}
+
 function Header({ path }: { path: string }) {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -210,16 +215,17 @@ function Header({ path }: { path: string }) {
 
   const nav = [
     ["/", "Home"],
-    ["/about", "About"],
+    ["/about", "About Us"],
     ["/projects", "Projects"],
-    ["/leadership", "Leadership"],
+    ["/gallery", "Gallery"],
+    ["/leadership", "Our Directors"],
     ["/contact", "Contact"],
   ];
   return (
     <>
       <header className={`navbar ${scrolled ? "navbar-small" : ""}`}>
         <Link to="/" className="brand" aria-label="Siddhanath Properties home">
-          <img src="/logo-cropped.jpeg" alt="Siddhanath Properties" className="brand-logo" />
+          <BrandLogo />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {nav.map(([to, label]) => (
@@ -238,7 +244,7 @@ function Header({ path }: { path: string }) {
       <div className={`mobile-menu ${menu ? "open" : ""}`} aria-hidden={!menu}>
         <div className="mobile-menu-top">
           <div className="brand">
-            <img src="/logo-cropped.jpeg" alt="Siddhanath Properties" className="brand-logo" />
+            <BrandLogo />
           </div>
           <button className="menu-button" onClick={() => setMenu(false)} aria-label="Close menu">
             <Icon name="close" size={24} />
@@ -267,7 +273,7 @@ function Footer() {
       <div className="footer-main">
         <div>
           <div className="brand brand-light">
-            <img src="/logo-cropped.jpeg" alt="Siddhanath Properties" className="brand-logo" />
+            <BrandLogo />
           </div>
           <p>Plotted land, developed with legal clarity.</p>
         </div>
@@ -317,26 +323,26 @@ const whyCards = [
   {
     icon: "shield",
     n: "01",
-    title: "Dispute-Free Clear Titles",
-    text: "Title scrutiny and legal due diligence led in-house.",
+    title: "100% Clear Titles",
+    text: "Every piece of land goes through deep 7/12 record scrutiny, title search, and dispute checks by our legal team.",
   },
   {
     icon: "file",
     n: "02",
-    title: "N.A.T.P. Sanctioned",
-    text: "Every approval considered before development.",
+    title: "Official N.A.T.P. Sanction",
+    text: "Approved Town Planning and non-agricultural layouts with legal boundary demarcation, not unauthorized cuts.",
   },
   {
     icon: "road",
     n: "03",
-    title: "Infrastructure Before Handover",
-    text: "The essentials in place, not left as promises.",
+    title: "Real Ground Infrastructure",
+    text: "Wide 9-meter paved tar roads, electrical transformers, streetlights, and drainage are completed before handover.",
   },
   {
     icon: "bank",
     n: "04",
-    title: "Bank Loan Ready & Seamless Registration",
-    text: "Clear documentation from eligibility to deed.",
+    title: "Bank Loan & Direct Registry",
+    text: "Complete chain of documents ready for leading bank home loans, with quick sale deed registration in Solapur.",
   },
 ];
 
@@ -363,62 +369,70 @@ function Home() {
   return (
     <main>
       <section className="hero">
-        <img src={IMAGE.hero} alt="Open road through a considered landscape" />
+        <img
+          src={IMAGE.hero}
+          alt="Paved internal avenue at Siddhanath Properties layout in Solapur"
+        />
         <div className="hero-overlay" />
         <div className="hero-grid">
           <div className="hero-content">
-            <Eyebrow light>Plotted land in Solapur</Eyebrow>
+            <Eyebrow light>Plotted Land in Solapur</Eyebrow>
+            <h1>Welcome to</h1>
             <h1>
-              Land You Can Trust.
-              <br />
-              <em>Titles Without Doubt.</em>
+              <em>Siddhanath Properties & Developers</em>
             </h1>
             <p>
-              Considered development, verified documentation and complete legal clarity—before you
-              take the next step.
+              We buy, develop, sell, and resell residential plots in Solapur. You get 100%
+              dispute-free 7/12 land records, completed 9m tar roads, electrical infrastructure, and
+              smooth registration.
             </p>
             <div className="button-row">
               <a
-                href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello Siddhanath Properties, I would like to register my interest.")}`}
+                href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                  "Hello Siddhanath Properties, I am interested in your residential plots in Solapur. Please share the details.",
+                )}`}
                 target="_blank"
                 rel="noreferrer"
                 className="button button-gold"
               >
                 <Icon name="message" />
-                Register Interest on WhatsApp
+                Chat on WhatsApp
               </a>
               <Link to="/projects" className="button button-glass">
-                View Projects <Icon name="arrow" />
+                View Our Projects <Icon name="arrow" />
               </Link>
             </div>
           </div>
           <div className="hero-note">
-            <span>Our foundation</span>
-            <strong>Legal clarity first.</strong>
-            <p>Every site begins with the title.</p>
+            <span>Direct from Developer</span>
+            <strong>100% Clean Ownership</strong>
+            <p>
+              Over 20 years of legal documentation & registry experience with Sanga Bond Writer.
+            </p>
           </div>
         </div>
         <div className="scroll-hint">
           <span />
-          Scroll to discover
+          Scroll to explore
         </div>
       </section>
 
       <section className="section intro-section">
         <div className="intro-copy reveal">
-          <Eyebrow>Why Siddhanath</Eyebrow>
+          <Eyebrow>Why Choose Us</Eyebrow>
           <h2>
-            The confidence to own.
+            Buying land should feel
             <br />
-            <em>Built into every plot.</em>
+            <em>completely secure.</em>
           </h2>
         </div>
         <div className="intro-side reveal">
           <p>
-            Land ownership should feel certain. Our approach brings legal diligence, sanctioned
-            planning and completed infrastructure together.
+            Most land buyers in Solapur worry about disputed ownership or unapproved farmland cuts.
+            We eliminate that risk entirely by combining thorough in-house legal due diligence with
+            actual physical infrastructure before offering any plot.
           </p>
-          <ArrowLink to="/why-us">Explore our process</ArrowLink>
+          <ArrowLink to="/why-us">See how we verify every plot</ArrowLink>
         </div>
         <WhyGrid />
       </section>
@@ -440,71 +454,123 @@ function Home() {
             View all projects
           </ArrowLink>
         </div>
-        <div className="project-feature reveal">
-          <Link to="/projects/yuvaraj-premium" className="project-image">
-            <img src={IMAGE.road} alt="Landscaped paved road" />
-            <span className="image-arrow">
-              <Icon name="arrow" size={24} />
-            </span>
-          </Link>
-          <div className="project-info">
-            <div className="status sold">Delivered · 100% Sold Out</div>
-            <small>01 / Delivered</small>
-            <h3>
-              Yuvaraj
-              <br />
-              <em>Premium</em>
-            </h3>
-            <p>Swaminarayan Gurukul Road, Kumbhari–Hotagi Road, Solapur.</p>
-            <div className="project-cta-group">
-              <ArrowLink to="/projects/yuvaraj-premium" light>
-                View development
-              </ArrowLink>
-              <Link to="/projects/yuvaraj-premium#timeline" className="timeline-badge-btn">
-                <span>Progress Timeline</span>
-                <Icon name="arrow" size={14} />
-              </Link>
+        <div className="home-projects-grid">
+          {/* Project 1: Low size fixed card */}
+          <article className="home-project-card delivered reveal">
+            <div className="home-project-media">
+              <img
+                src={IMAGE.road}
+                alt="Yuvaraj Premium Delivered Plots"
+                className="home-project-img"
+              />
+              <div className="home-project-badge-pill sold">
+                <span className="badge-dot" /> Delivered · 100% Sold Out
+              </div>
             </div>
-          </div>
-        </div>
-        <div className="project-upcoming reveal">
-          <div>
-            <div className="status">Coming Soon</div>
-            <small>02 / Upcoming</small>
-          </div>
-          <h3>Phase II</h3>
-          <p>Register an expression of interest for early updates.</p>
-          <ArrowLink to="/projects/phase-ii" light>
-            Register interest
-          </ArrowLink>
+            <div className="home-project-body">
+              <div className="home-project-meta">
+                <span className="home-project-num">01 / Delivered</span>
+                <span className="home-project-type">Residential Plots</span>
+              </div>
+              <h3 className="home-project-title">
+                Yuvaraj <em>Premium</em>
+              </h3>
+              <p className="home-project-location">
+                <Icon name="pin" size={13} />
+                <span>Swaminarayan Gurukul Road, Kumbhari, Solapur</span>
+              </p>
+              <p className="home-project-desc">
+                N.A.T.P. sanctioned plotted community with concrete roads, D.P. transformer, and
+                clear titles.
+              </p>
+              <div className="home-project-actions">
+                <Link
+                  to="/projects/yuvaraj-premium"
+                  className="button button-gold-outline card-btn"
+                >
+                  <span>View Project</span>
+                  <Icon name="arrow" size={13} />
+                </Link>
+                <Link
+                  to="/projects/yuvaraj-premium#timeline"
+                  className="button button-glass card-btn"
+                >
+                  <span>Work Timeline</span>
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* Project 2: Next Project Coming Soon */}
+          <article className="home-project-card upcoming reveal">
+            <div className="home-project-media upcoming-media">
+              <img
+                src={IMAGE.trees}
+                alt="Phase II Next Project Coming Soon"
+                className="home-project-img upcoming-img"
+              />
+              <div className="upcoming-media-overlay">
+                <span className="upcoming-overlay-pill">Next Project</span>
+                <strong className="upcoming-overlay-heading">Coming Soon</strong>
+                <span className="upcoming-overlay-sub">In Planning & Due Diligence</span>
+              </div>
+              <div className="home-project-badge-pill upcoming-badge">
+                <span className="badge-dot pulse" /> Next Project · Coming Soon
+              </div>
+            </div>
+            <div className="home-project-body">
+              <div className="home-project-meta">
+                <span className="home-project-num">02 / Upcoming</span>
+                <span className="home-project-type gold">Pre-Launch</span>
+              </div>
+              <h3 className="home-project-title">
+                Phase II <em>Development</em>
+              </h3>
+              <p className="home-project-location">
+                <Icon name="pin" size={13} />
+                <span>Prime Growth Corridor, Solapur</span>
+              </p>
+              <p className="home-project-desc">
+                Our upcoming residential layout adhering to our legal benchmark. Join the priority
+                waitlist for early allocations.
+              </p>
+              <div className="home-project-actions">
+                <a
+                  href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                    "Hello Siddhanath Properties, I would like to join the priority waitlist for your upcoming Phase II project in Solapur. Please keep me updated with launch details, layout options, and pricing.",
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="button button-gold card-btn waitlist-btn"
+                >
+                  <Icon name="message" size={14} />
+                  <span>Join the Waitlist</span>
+                </a>
+                <Link to="/projects/phase-ii" className="button button-glass card-btn">
+                  <span>Details</span>
+                  <Icon name="arrow" size={13} />
+                </Link>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
       <section className="section leadership-preview">
         <SectionTitle
-          eyebrow="Stewardship"
+          eyebrow="Meet the Founders"
           title={
             <>
-              Two disciplines.
+              Direct Personal Service.
               <br />
-              <em>One standard of trust.</em>
+              <em>No Brokers or Middlemen.</em>
             </>
           }
-          text="Development and legal diligence, led together."
+          text="You deal directly with the partners — Umesh Sanga for documentation and title verification, and Rakesh Sanga for site visits and development work."
         />
         <div className="leader-list">
           <article className="leader-row reveal">
             <small>01</small>
-            <div>
-              <h3>Rakesh Sanga</h3>
-              <p>Director, Land Acquisition & Development</p>
-            </div>
-            <Link to="/leadership" aria-label="Learn about Rakesh Sanga">
-              <Icon name="arrow" />
-            </Link>
-          </article>
-          <article className="leader-row reveal">
-            <small>02</small>
             <div>
               <h3>Umesh Sanga</h3>
               <p>Director, Legal Due Diligence & Sanga Bond Writer</p>
@@ -513,8 +579,18 @@ function Home() {
               <Icon name="arrow" />
             </Link>
           </article>
+          <article className="leader-row reveal">
+            <small>02</small>
+            <div>
+              <h3>Rakesh Sanga</h3>
+              <p>Director, Land Acquisition & Development</p>
+            </div>
+            <Link to="/leadership" aria-label="Learn about Rakesh Sanga">
+              <Icon name="arrow" />
+            </Link>
+          </article>
         </div>
-        <ArrowLink to="/leadership">Meet the leadership</ArrowLink>
+        <ArrowLink to="/leadership">Meet the directors</ArrowLink>
       </section>
 
       <ContactStrip />
@@ -595,86 +671,197 @@ function About() {
   return (
     <main>
       <PageHero
-        eyebrow="Our legacy"
+        eyebrow="About Us"
         title={
           <>
-            A legal foundation.
+            Siddhanath
             <br />
-            <em>A developer’s vision.</em>
+            <em>Properties</em>
           </>
         }
-        text="Siddhanath Properties brings the legal heritage of Sanga Bond Writer into every plotted development."
+        text="A Solapur-based real estate firm — buying, developing, and selling plotted land with full legal clarity."
       />
-      <section className="section editorial-grid">
-        <div className="reveal">
-          <span className="big-index">01</span>
-          <SectionTitle
-            eyebrow="Where trust begins"
-            title={
-              <>
-                The title comes
-                <br />
-                <em>before the site.</em>
-              </>
-            }
-          />
+
+      <section className="section about-overview">
+        <div className="about-business-block reveal">
+          <Eyebrow>Who We Are</Eyebrow>
+          <h2>
+            Land, Bought Right.
+            <br />
+            <em>Sold with Clarity.</em>
+          </h2>
+          <p>
+            Siddhanath Properties is a registered real estate development firm based in Solapur,
+            Maharashtra. We acquire raw land parcels, obtain all necessary government sanctions and
+            N.A.T.P. approvals, develop the site with full infrastructure — internal roads, boundary
+            walls, drainage, and utilities — then sell the finished residential plots directly to
+            buyers.
+          </p>
+          <p>
+            We also facilitate <strong>resale</strong> of previously purchased plots, connecting
+            sellers to serious buyers with verified title records already in place.
+          </p>
         </div>
-        <div className="editorial-copy reveal">
-          <p className="lead">
-            Our approach starts where secure ownership should: with the documents.
-          </p>
-          <p>
-            The Sanga Bond Writer heritage gives Siddhanath Properties an in-house legal perspective
-            from the first review through final registration.
-          </p>
-          <p>
-            Site selection, planning, approvals, infrastructure and sale deeds are treated as one
-            connected responsibility.
-          </p>
+
+        <div className="about-steps-row reveal">
+          <div className="about-step glass-card">
+            <span className="about-step-num">01</span>
+            <h4>Buy</h4>
+            <p>We identify and acquire land in high-growth corridors around Solapur.</p>
+          </div>
+          <div className="about-step-arrow">→</div>
+          <div className="about-step glass-card">
+            <span className="about-step-num">02</span>
+            <h4>Develop</h4>
+            <p>Obtain N.A.T.P. sanctions, lay internal roads, install utilities.</p>
+          </div>
+          <div className="about-step-arrow">→</div>
+          <div className="about-step glass-card">
+            <span className="about-step-num">03</span>
+            <h4>Sell &amp; Resell</h4>
+            <p>Register clear title deeds for new buyers and assist with plot resale.</p>
+          </div>
         </div>
       </section>
+
       <section className="statement-section">
         <div className="reveal">
-          <Eyebrow light>Our approach</Eyebrow>
-          <blockquote>Develop the land only after the legal foundation is clear.</blockquote>
+          <Eyebrow light>Our Principle</Eyebrow>
+          <blockquote>
+            Legal clarity first. Infrastructure before handover. Trust at every step.
+          </blockquote>
         </div>
       </section>
-      <section className="section three-columns">
-        <article className="reveal">
-          <small>01</small>
-          <h3>Scrutinise</h3>
-          <p>Title records and 7/12 extracts are reviewed before progress begins.</p>
-        </article>
-        <article className="reveal">
-          <small>02</small>
-          <h3>Sanction</h3>
-          <p>N.A.T.P. approvals and master planning shape the development.</p>
-        </article>
-        <article className="reveal">
-          <small>03</small>
-          <h3>Deliver</h3>
-          <p>Infrastructure, loan readiness and deed registration complete the process.</p>
-        </article>
+
+      <section className="section about-owners">
+        <SectionTitle
+          eyebrow="The Founders"
+          title={
+            <>
+              Family-led.
+              <br />
+              <em>Expert by profession.</em>
+            </>
+          }
+          text="Siddhanath Properties is founded and operated by the Sanga family, combining legal expertise with on-ground development."
+        />
+        <div className="about-owner-cards reveal">
+          <article className="about-owner-card glass-card">
+            <div className="about-owner-avatar">US</div>
+            <div className="about-owner-info">
+              <h3>Umesh Sanga</h3>
+              <span className="about-owner-role">Director — Legal Due Diligence</span>
+              <p>
+                Heads the legal side of every development. With the expertise of{" "}
+                <strong>Sanga Bond Writer</strong>, he personally handles 7/12 land records, title
+                scrutiny, sale deeds, and property registration for every plot sold.
+              </p>
+              <a href="tel:+919850160159" className="about-owner-phone">
+                <Icon name="phone" size={13} />
+                <span>+91 98501 60159</span>
+              </a>
+            </div>
+          </article>
+          <article className="about-owner-card glass-card">
+            <div className="about-owner-avatar">RS</div>
+            <div className="about-owner-info">
+              <h3>Rakesh Sanga</h3>
+              <span className="about-owner-role">Director — Acquisition &amp; Development</span>
+              <p>
+                Leads site selection, land acquisition, government approval processes, and civil
+                execution. He ensures all infrastructure is complete before any plot is handed over
+                to buyers.
+              </p>
+              <a href="tel:+919921029149" className="about-owner-phone">
+                <Icon name="phone" size={13} />
+                <span>+91 99210 29149</span>
+              </a>
+            </div>
+          </article>
+        </div>
       </section>
+
+      <section className="section about-projects-snap">
+        <SectionTitle
+          eyebrow="Our Projects"
+          title={
+            <>
+              Plotted Communities
+              <br />
+              <em>in Solapur.</em>
+            </>
+          }
+          text="Every project is N.A.T.P. sanctioned, infrastructure-ready, and legally registered."
+        />
+        <div className="about-project-snap-grid reveal">
+          <div className="about-project-snap glass-card">
+            <span className="snap-badge sold">Delivered · 100% Sold Out</span>
+            <h4>Yuvaraj Premium</h4>
+            <p>
+              Swaminarayan Gurukul Road, Kumbhari, Solapur. Fully developed &amp; registered plotted
+              community with 9m internal roads and all utilities.
+            </p>
+            <Link to="/projects/yuvaraj-premium" className="snap-link">
+              View project <Icon name="arrow" size={13} />
+            </Link>
+          </div>
+          <div className="about-project-snap glass-card upcoming-snap">
+            <span className="snap-badge coming">Coming Soon</span>
+            <h4>Phase II Development</h4>
+            <p>
+              Our next residential layout in a prime growth corridor of Solapur. Currently in
+              acquisition and legal due diligence phase.
+            </p>
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                "Hello Siddhanath Properties, I would like to join the waitlist for Phase II.",
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="snap-link gold"
+            >
+              <Icon name="message" size={13} />
+              Join Waitlist
+            </a>
+          </div>
+        </div>
+      </section>
+
       <ContactStrip />
     </main>
   );
 }
 
 const process = [
-  ["01", "Title scrutiny", "Ownership and title records are examined for dispute-free clarity."],
-  ["02", "7/12 verification", "The 7/12 extract is verified as part of legal due diligence."],
-  ["03", "N.A.T.P. sanction", "Sanctioned planning establishes the legal development framework."],
+  [
+    "01",
+    "7/12 Records & Title Scrutiny",
+    "We trace the property's complete history, family tree, and revenue records to confirm dispute-free ownership before buying.",
+  ],
+  [
+    "02",
+    "Town Planning Approvals (N.A.T.P.)",
+    "We prepare sanctioned layout maps and secure official Non-Agricultural and Town Planning clearances.",
+  ],
+  [
+    "03",
+    "On-Site Road & Utility Construction",
+    "We build wide 9-meter internal roads, set up the D.P. transformer, install streetlights, and mark individual plot boundaries.",
+  ],
   [
     "04",
-    "Infrastructure",
-    "Internal roads and project infrastructure are completed before handover.",
+    "Clear Boundary Demarcation",
+    "Each plot is physically marked with boundary stones and exact dimensions according to the approved government layout.",
   ],
-  ["05", "Bank loan eligibility", "Documentation is prepared for bank loan readiness."],
+  [
+    "05",
+    "Bank Loan Ready Documentation",
+    "Complete title certificate, search report, and sanction orders are organized for fast housing loan approvals.",
+  ],
   [
     "06",
-    "Deed registration",
-    "The final sale deed and legal registry are handled with continuity.",
+    "Direct Sub-Registrar Registration",
+    "We draft the final sale deed through Sanga Bond Writer and complete the registry smoothly at the Solapur Sub-Registrar office.",
   ],
 ];
 
@@ -682,25 +869,25 @@ function WhyUs() {
   return (
     <main>
       <PageHero
-        eyebrow="Our process"
+        eyebrow="Our Process"
         title={
           <>
-            Clarity at every
+            From Raw Land to Registered Plot:
             <br />
-            <em>point of ownership.</em>
+            <em>A Clean, Step-by-Step Process.</em>
           </>
         }
-        text="A connected process—from title verification to registered deed."
+        text="We take the uncertainty out of buying land. Here is how we verify, sanction, build, and register every single plot."
         image={IMAGE.lane}
       />
       <section className="section process-section">
         <SectionTitle
-          eyebrow="Six considered steps"
+          eyebrow="Six Clear Steps"
           title={
             <>
-              Nothing assumed.
+              How We Deliver
               <br />
-              <em>Everything examined.</em>
+              <em>Dispute-Free Plots.</em>
             </>
           }
         />
@@ -754,13 +941,30 @@ function ProjectCard({ type }: { type: "premium" | "phase" }) {
         </p>
         <div className="listing-actions-group">
           <ArrowLink to={premium ? "/projects/yuvaraj-premium" : "/projects/phase-ii"}>
-            {premium ? "Explore project" : "Register interest"}
+            {premium ? "Explore project" : "Project details"}
           </ArrowLink>
-          {premium && (
+          {premium ? (
             <Link to="/projects/yuvaraj-premium#timeline" className="listing-timeline-pill">
               <span>View Work Progress Timeline</span>
               <Icon name="arrow" size={14} />
             </Link>
+          ) : (
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                "Hello Siddhanath Properties, I would like to join the priority waitlist for your upcoming Phase II project in Solapur. Please keep me updated with launch details, layout options, and pricing.",
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="listing-timeline-pill"
+              style={{
+                background: "rgba(184, 150, 88, 0.18)",
+                borderColor: "rgba(184, 150, 88, 0.4)",
+                color: "var(--forest)",
+              }}
+            >
+              <Icon name="message" size={14} />
+              <span>Join the Waitlist on WhatsApp</span>
+            </a>
           )}
         </div>
       </div>
@@ -1570,8 +1774,23 @@ function Yuvaraj() {
         </div>
       </section>
 
-      {/* Real Project Gallery & Archive */}
-      <ProjectGallery onOpenPhoto={openPhoto} />
+      {/* Link to Dedicated Gallery Page */}
+      <section className="section project-gallery-link-section">
+        <div className="gallery-banner-card glass-card reveal">
+          <div>
+            <Eyebrow>On-Site Photographic Record</Eyebrow>
+            <h3>View All 13 Development & Site Layout Photos</h3>
+            <p>
+              See high-resolution photos of our 9m internal roads, electric infrastructure,
+              sanctioned layout blueprints, and plot boundaries in our dedicated photo gallery.
+            </p>
+          </div>
+          <Link to="/gallery" className="button button-gold">
+            <span>Open Gallery & Archive</span>
+            <Icon name="arrow" size={16} />
+          </Link>
+        </div>
+      </section>
 
       <ContactStrip />
 
@@ -1688,9 +1907,23 @@ function PhaseTwo() {
             Phase <em>II</em>
           </h1>
           <p>
-            Be among the first to receive project updates. Register your expression of interest on
-            WhatsApp.
+            Be among the first to receive project updates. Join our priority waitlist on WhatsApp
+            for early announcements, floor plans, and preferential pricing.
           </p>
+          <div style={{ marginTop: "22px" }}>
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                "Hello Siddhanath Properties, I would like to join the priority waitlist for your upcoming Phase II project in Solapur. Please keep me updated with launch details, layout options, and pricing.",
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="button button-gold"
+              style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}
+            >
+              <Icon name="message" size={15} />
+              <span>Join the Waitlist on WhatsApp</span>
+            </a>
+          </div>
         </div>
         <div className="form-glass reveal">
           <small>Expression of interest</small>
@@ -1712,19 +1945,19 @@ function PhaseTwo() {
 const leaders = [
   {
     n: "01",
-    name: "Rakesh Sanga",
-    role: "Director, Land Acquisition & Development",
-    phone: "+91 99210 29149",
-    tel: "919921029149",
-    areas: ["Site selection", "Master layouts", "N.A.T.P. approvals", "Civil execution"],
-  },
-  {
-    n: "02",
     name: "Umesh Sanga",
     role: "Director, Legal Due Diligence & Sanga Bond Writer",
     phone: "+91 98501 60159",
     tel: "919850160159",
-    areas: ["Title scrutiny", "Sale deeds", "7/12 verification", "Legal registry"],
+    areas: [],
+  },
+  {
+    n: "02",
+    name: "Rakesh Sanga",
+    role: "Director, Land Acquisition & Development",
+    phone: "+91 99210 29149",
+    tel: "919921029149",
+    areas: [],
   },
 ];
 
@@ -1732,7 +1965,7 @@ function Leadership() {
   return (
     <main>
       <PageHero
-        eyebrow="Leadership"
+        eyebrow="Our Directors"
         title={
           <>
             Experience on the ground.
@@ -1757,14 +1990,6 @@ function Leadership() {
             <div className="profile-main">
               <small>{leader.role}</small>
               <h2>{leader.name}</h2>
-              <div className="expertise">
-                {leader.areas.map((x) => (
-                  <span key={x}>
-                    <Icon name="check" size={15} />
-                    {x}
-                  </span>
-                ))}
-              </div>
             </div>
             <div className="profile-connect">
               <a href={`tel:+${leader.tel}`} className="phone-number">
@@ -1840,20 +2065,20 @@ const CONTACT_LOCATIONS: ContactLocationItem[] = [
 
 const DIRECTORS_CONTACT = [
   {
-    name: "Rakesh Sanga",
-    role: "Director, Land Acquisition & Development",
-    phone: "+91 99210 29149",
-    tel: "919921029149",
-    initials: "RS",
-    specialty: "Site visits, plot dimensions, sanctions & layout bookings",
-  },
-  {
     name: "Umesh Sanga",
     role: "Director, Legal Due Diligence & Sanga Bond Writer",
     phone: "+91 98501 60159",
     tel: "919850160159",
     initials: "US",
     specialty: "7/12 land records, title deeds, documentation & registry",
+  },
+  {
+    name: "Rakesh Sanga",
+    role: "Director, Land Acquisition & Development",
+    phone: "+91 99210 29149",
+    tel: "919921029149",
+    initials: "RS",
+    specialty: "Site visits, plot dimensions, sanctions & layout bookings",
   },
 ];
 
@@ -2003,6 +2228,193 @@ function Contact() {
   );
 }
 
+function IntroVideoModal({ onComplete }: { onComplete: () => void }) {
+  const [fading, setFading] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return window.innerWidth <= 768;
+    }
+    return false;
+  });
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleFinish = () => {
+    setFading(true);
+    setTimeout(onComplete, 550);
+  };
+
+  const handleApplySpeed = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    e.currentTarget.playbackRate = 2.0;
+  };
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 2.0;
+    }
+  }, [isMobile]);
+
+  return (
+    <div className={`intro-video-overlay ${fading ? "fading-out" : ""}`}>
+      <div className="intro-video-speed-pill">2× Speed</div>
+      <button
+        type="button"
+        className="skip-intro-btn"
+        onClick={handleFinish}
+        aria-label="Skip introduction video"
+      >
+        <span>Skip Intro</span>
+        <Icon name="arrow" size={13} />
+      </button>
+
+      <video
+        ref={videoRef}
+        key={isMobile ? "mobile-intro" : "desktop-intro"}
+        src={isMobile ? "/intro_mobile.mp4" : "/intro_video.mp4"}
+        autoPlay
+        muted
+        playsInline
+        onLoadedMetadata={handleApplySpeed}
+        onPlay={handleApplySpeed}
+        onEnded={handleFinish}
+        className="intro-video-player"
+      />
+    </div>
+  );
+}
+
+function Gallery() {
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  const openPhoto = (
+    photo: { url: string; title: string; caption: string; stage?: string },
+    allItems?: { url: string; title: string; caption: string; stage?: string }[],
+    index?: number,
+  ) => {
+    const items =
+      allItems ||
+      YUVARAJ_GALLERY.map((g) => ({
+        url: g.src,
+        title: g.title,
+        caption: g.description,
+        stage: g.category,
+      }));
+    const idx = index !== undefined ? index : items.findIndex((i) => i.url === photo.url);
+    setLightbox({ items, index: Math.max(0, idx) });
+  };
+
+  const currentPhoto = lightbox ? lightbox.items[lightbox.index] : null;
+
+  const handleNext = () => {
+    if (!lightbox) return;
+    setLightbox({ ...lightbox, index: (lightbox.index + 1) % lightbox.items.length });
+  };
+
+  const handlePrev = () => {
+    if (!lightbox) return;
+    setLightbox({
+      ...lightbox,
+      index: (lightbox.index - 1 + lightbox.items.length) % lightbox.items.length,
+    });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!lightbox) return;
+      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "ArrowRight") handleNext();
+      if (e.key === "ArrowLeft") handlePrev();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightbox]);
+
+  return (
+    <main>
+      <PageHero
+        eyebrow="Development Gallery & Archive"
+        title={
+          <>
+            On-Site Photographic
+            <br />
+            <em>Record & Masterplans.</em>
+          </>
+        }
+        text="Original photos of our ground development work, 9-meter internal avenues, sanctioned Town Planning blueprints, and demarcated plots in Solapur."
+      />
+
+      <ProjectGallery onOpenPhoto={openPhoto} />
+
+      {lightbox && currentPhoto && (
+        <div
+          className="timeline-lightbox"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <div className="lightbox-top-bar">
+              <div className="lightbox-counter">
+                <span className="counter-pill">
+                  {lightbox.index + 1} / {lightbox.items.length}
+                </span>
+                {currentPhoto.stage && <span className="stage-pill">{currentPhoto.stage}</span>}
+              </div>
+              <button
+                className="lightbox-close"
+                onClick={() => setLightbox(null)}
+                aria-label="Close photo preview"
+              >
+                <Icon name="close" size={20} />
+              </button>
+            </div>
+
+            <div className="lightbox-media-wrap">
+              {lightbox.items.length > 1 && (
+                <button
+                  className="lightbox-nav-btn btn-prev"
+                  onClick={handlePrev}
+                  aria-label="Previous image"
+                >
+                  <Icon name="chevronLeft" size={24} />
+                </button>
+              )}
+
+              <div className="lightbox-media">
+                <img src={currentPhoto.url} alt={currentPhoto.title} />
+              </div>
+
+              {lightbox.items.length > 1 && (
+                <button
+                  className="lightbox-nav-btn btn-next"
+                  onClick={handleNext}
+                  aria-label="Next image"
+                >
+                  <Icon name="chevronRight" size={24} />
+                </button>
+              )}
+            </div>
+
+            <div className="lightbox-details">
+              <h3>{currentPhoto.title}</h3>
+              <p>{currentPhoto.caption}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ContactStrip />
+    </main>
+  );
+}
+
 function NotFound() {
   return (
     <main className="not-found">
@@ -2052,11 +2464,15 @@ export default function App() {
     "/projects": <Projects />,
     "/projects/yuvaraj-premium": <Yuvaraj />,
     "/projects/phase-ii": <PhaseTwo />,
+    "/gallery": <Gallery />,
     "/leadership": <Leadership />,
     "/contact": <Contact />,
   };
+  const [showIntroVideo, setShowIntroVideo] = useState(true);
+
   return (
     <div>
+      {showIntroVideo && <IntroVideoModal onComplete={() => setShowIntroVideo(false)} />}
       <Header path={path} />
       {pages[path] || <NotFound />}
       <Footer />
