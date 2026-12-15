@@ -1,2 +1,3 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
-favicon.png -filter -diff -merge -text
+# Store all public web assets directly in Git instead of Git LFS
+# so Vercel and standard Git clones always receive full binary files.
+* -filter -diff -merge -text
