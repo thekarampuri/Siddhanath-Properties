@@ -1,1 +1,11 @@
-{}
+{
+  "title": "Siddhanath Properties — Clear-Title Plotted Developments in Solapur",
+  "description": "Siddhanath Properties acquires, legally clears, and develops residential land plots in Solapur, Maharashtra with N.A.T.P. approvals and ready infrastructure.",
+  "language": "en",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "/logo-cropped.jpeg"
+  }
+}

@@ -2237,6 +2237,7 @@ function IntroVideoModal({ onComplete }: { onComplete: () => void }) {
     return false;
   });
   const videoRef = useRef<HTMLVideoElement>(null);
+  const finishedRef = useRef(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -2247,33 +2248,62 @@ function IntroVideoModal({ onComplete }: { onComplete: () => void }) {
   }, []);
 
   const handleFinish = () => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
     setFading(true);
-    setTimeout(onComplete, 550);
+    window.setTimeout(onComplete, 550);
   };
 
   const handleApplySpeed = (e: React.SyntheticEvent<HTMLVideoElement>) => {
-    e.currentTarget.playbackRate = 2.0;
+    const video = e.currentTarget;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playbackRate = 2.0;
   };
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 2.0;
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Ensure muted/defaultMuted are set directly on the DOM node for mobile Safari/Chrome autoplay
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playbackRate = 2.0;
+
+    let started = false;
+    const onPlaying = () => {
+      started = true;
+      video.playbackRate = 2.0;
+    };
+    video.addEventListener("playing", onPlaying);
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        handleFinish();
+      });
     }
+
+    // Safety fallbacks so a blocked autoplay or network error never leaves a blank overlay
+    const stallTimer = window.setTimeout(() => {
+      if (!started && video.currentTime === 0) {
+        handleFinish();
+      }
+    }, 3500);
+
+    const maxTimer = window.setTimeout(() => {
+      handleFinish();
+    }, 7500);
+
+    return () => {
+      video.removeEventListener("playing", onPlaying);
+      window.clearTimeout(stallTimer);
+      window.clearTimeout(maxTimer);
+    };
   }, [isMobile]);
 
   return (
     <div className={`intro-video-overlay ${fading ? "fading-out" : ""}`}>
-      <div className="intro-video-speed-pill">2× Speed</div>
-      <button
-        type="button"
-        className="skip-intro-btn"
-        onClick={handleFinish}
-        aria-label="Skip introduction video"
-      >
-        <span>Skip Intro</span>
-        <Icon name="arrow" size={13} />
-      </button>
-
       <video
         ref={videoRef}
         key={isMobile ? "mobile-intro" : "desktop-intro"}
@@ -2281,9 +2311,12 @@ function IntroVideoModal({ onComplete }: { onComplete: () => void }) {
         autoPlay
         muted
         playsInline
+        preload="auto"
+        disablePictureInPicture
         onLoadedMetadata={handleApplySpeed}
         onPlay={handleApplySpeed}
         onEnded={handleFinish}
+        onError={handleFinish}
         className="intro-video-player"
       />
     </div>
