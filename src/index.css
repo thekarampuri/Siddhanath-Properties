@@ -23,13 +23,14 @@
   html {
     scroll-behavior: smooth;
     background: var(--paper);
+    overflow-x: clip;
   }
   body {
     font-family: var(--sans);
     color: var(--ink);
     background: var(--paper);
     font-weight: 400;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   a,
   button {
@@ -2429,8 +2430,23 @@ footer {
 @media (max-width: 700px) {
   .navbar {
     top: 10px;
+    height: 58px;
     width: calc(100% - 20px);
-    padding: 0 10px 0 13px;
+    padding: 0 12px;
+  }
+  .navbar-small {
+    height: 54px;
+  }
+  .brand {
+    min-width: 0;
+  }
+  .brand-logo {
+    height: 34px;
+    max-width: 160px;
+  }
+  .navbar-small .brand-logo {
+    height: 30px;
+    max-width: 145px;
   }
   .brand-hd-wrap {
     padding: 3px 10px 3px 5px;
@@ -2450,7 +2466,7 @@ footer {
     font-size: 14px;
   }
   .navbar .brand small {
-    font-size: 14px;
+    font-size: 11px;
   }
   .navbar .brand-mark {
     width: 34px;
@@ -2459,8 +2475,12 @@ footer {
   .nav-cta {
     display: none;
   }
+  .eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+  }
   .hero {
-    min-height: 750px;
+    min-height: 580px;
     height: 100svh;
   }
   .hero-overlay {
@@ -2469,16 +2489,18 @@ footer {
       linear-gradient(0deg, rgba(62, 3, 3, 0.7), transparent 60%);
   }
   .hero-grid {
-    width: calc(100% - 40px);
-    padding-bottom: 80px;
+    width: calc(100% - 36px);
+    padding-top: 84px;
+    padding-bottom: 64px;
   }
   .hero h1 {
-    margin: 22px 0;
-    font-size: clamp(45px, 13.3vw, 62px);
+    margin: 14px 0 16px;
+    font-size: clamp(30px, 8.5vw, 40px);
+    line-height: 1.08;
   }
   .hero-content > p {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 14.5px;
+    line-height: 1.65;
   }
   .button-row {
     align-items: stretch;
@@ -2491,13 +2513,19 @@ footer {
     display: none;
   }
   .section {
-    width: calc(100% - 40px);
-    padding: 80px 0;
+    width: calc(100% - 36px);
+    padding: 54px 0;
+  }
+  .intro-copy h2,
+  .section-title h2 {
+    margin-top: 14px;
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.12;
   }
   .intro-section,
   .leadership-preview {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 28px;
   }
   .intro-side {
     padding: 0;
@@ -2506,7 +2534,8 @@ footer {
     grid-template-columns: 1fr;
   }
   .why-card {
-    min-height: 230px;
+    min-height: auto;
+    padding: 22px;
     border-right: 0;
     border-bottom: 1px solid var(--line) !important;
   }
@@ -2514,36 +2543,42 @@ footer {
     border-bottom: 0 !important;
   }
   .why-card h3 {
-    margin-top: 38px;
+    margin-top: 22px;
+    font-size: 19px;
   }
   .dark-section {
-    padding: 80px 20px;
+    padding: 56px 18px;
   }
   .split-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 30px;
+    gap: 20px;
+    margin-bottom: 36px;
   }
   .project-feature {
     display: flex;
     flex-direction: column;
+    min-height: auto;
   }
   .project-image {
-    min-height: 380px;
+    min-height: 260px;
   }
   .project-info {
-    padding: 30px 5px;
-    min-height: 310px;
+    padding: 24px 4px;
+    min-height: auto;
   }
   .project-info > small {
-    margin-top: 30px;
+    margin-top: 20px;
   }
   .project-info h3 {
-    font-size: 43px;
+    font-size: 28px;
+  }
+  .project-upcoming h3 {
+    font-size: 24px;
   }
   .project-upcoming {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 18px;
   }
   .leader-list {
     grid-row: auto;
@@ -2552,12 +2587,15 @@ footer {
     grid-template-columns: 25px 1fr 45px;
   }
   .leader-row h3 {
-    font-size: 24px;
+    font-size: 21px;
   }
   .contact-strip {
-    padding: 70px 20px;
+    padding: 52px 18px;
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 28px;
+  }
+  .contact-strip h2 {
+    font-size: clamp(26px, 7vw, 34px);
   }
   .contact-buttons {
     grid-column: auto;
@@ -2587,37 +2625,37 @@ footer {
     left: 10px;
     right: 10px;
     bottom: 8px;
-    height: 56px;
+    height: 54px;
     display: grid;
     grid-template-columns: 1fr 1.2fr;
     padding: 5px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-    background: rgba(8, 30, 24, 0.9);
+    border-radius: 8px;
+    background: rgba(37, 2, 2, 0.94);
     backdrop-filter: blur(15px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
   }
   .mobile-actions a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 8px;
     color: white;
-    font-size: 13.5px;
-    letter-spacing: 0.07em;
+    font-size: 13px;
+    letter-spacing: 0.06em;
     text-decoration: none;
   }
   .mobile-actions a:last-child {
     color: var(--forest);
-    border-radius: 3px;
+    border-radius: 5px;
     background: var(--gold);
   }
   .page-hero {
-    min-height: 600px;
-    padding: 170px 20px 75px;
+    min-height: 360px;
+    padding: 120px 18px 48px;
   }
   .page-hero h1 {
-    font-size: 50px;
+    font-size: clamp(30px, 8.2vw, 38px);
   }
   .page-number {
     display: none;
@@ -2630,57 +2668,65 @@ footer {
     padding-top: 0;
   }
   .big-index {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
   }
   .statement-section {
-    padding: 80px 20px;
+    padding: 56px 18px;
+  }
+  .statement-section blockquote {
+    margin-top: 18px;
+    font-size: clamp(24px, 6.8vw, 34px);
   }
   .three-columns {
     grid-template-columns: 1fr;
   }
   .three-columns article {
     min-height: auto;
-    padding: 30px 0;
+    padding: 24px 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
   .three-columns h3 {
-    margin-top: 35px;
+    margin-top: 22px;
+    font-size: 22px;
   }
   .process-section {
-    gap: 50px;
+    gap: 36px;
   }
   .process-row {
     grid-template-columns: 30px 1fr 25px;
-    padding: 25px 0;
+    padding: 20px 0;
   }
   .process-row p {
     grid-column: 2/4;
   }
   .legal-panel {
-    width: calc(100% - 40px);
-    margin-bottom: 80px;
-    padding: 40px 28px;
+    width: calc(100% - 36px);
+    margin-bottom: 56px;
+    padding: 32px 22px;
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 24px;
+  }
+  .legal-panel h2 {
+    font-size: clamp(24px, 6.8vw, 32px);
   }
   .project-listing {
-    padding-top: 60px;
+    padding-top: 48px;
   }
   .listing-label.upcoming {
-    margin-top: 70px;
+    margin-top: 52px;
   }
   .listing-card {
     grid-template-columns: 1fr;
   }
   .listing-image {
-    min-height: 370px;
+    min-height: 250px;
   }
   .listing-copy {
-    padding: 35px 25px 40px;
+    padding: 28px 20px 32px;
   }
   .listing-copy h2 {
-    font-size: 39px;
+    font-size: 27px;
   }
   .spec-grid {
     grid-template-columns: 1fr;
@@ -2691,51 +2737,51 @@ footer {
     border-right: 0;
   }
   .location-band {
-    padding: 70px 20px;
+    padding: 52px 18px;
     align-items: flex-start;
     flex-direction: column;
-    gap: 60px;
+    gap: 36px;
   }
   .location-mark span {
-    font-size: 75px;
+    font-size: 46px;
   }
   .gallery {
     grid-template-columns: 1fr;
-    grid-template-rows: 390px 300px 300px;
+    grid-template-rows: 280px 230px 230px;
   }
   .gallery-wide {
     grid-column: auto;
   }
   .coming-hero {
-    min-height: 1050px;
-    padding: 160px 20px 70px;
+    min-height: auto;
+    padding: 115px 18px 56px;
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 36px;
     align-content: end;
   }
   .coming-copy h1 {
-    font-size: 85px;
+    font-size: clamp(36px, 10vw, 48px);
   }
   .form-glass {
-    padding: 30px 22px;
+    padding: 26px 18px;
   }
   .quiet-section {
     grid-template-columns: 30px 1fr;
-    gap: 20px;
+    gap: 16px;
   }
   .quiet-section a {
     grid-column: 2;
   }
   .leader-profile {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 24px;
   }
   .profile-monogram {
     width: 100%;
-    height: 260px;
+    height: 180px;
   }
   .profile-main h2 {
-    font-size: 40px;
+    font-size: 28px;
   }
   .expertise {
     grid-template-columns: 1fr;
@@ -2747,14 +2793,21 @@ footer {
     grid-template-columns: 1fr;
   }
   .contact-details h2 {
-    font-size: 40px;
+    font-size: 28px;
+  }
+  .not-found h1 {
+    font-size: 34px;
+  }
+  .timeline-title-row h2,
+  .gallery-title-row h2 {
+    font-size: clamp(25px, 6.8vw, 32px);
   }
   .direct-links {
     align-items: flex-start;
     flex-direction: column;
   }
   .enquiry-panel {
-    padding: 35px 24px;
+    padding: 28px 20px;
   }
   .interest-form {
     grid-template-columns: 1fr;
