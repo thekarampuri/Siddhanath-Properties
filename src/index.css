@@ -574,7 +574,8 @@ em {
 .project-image {
   position: relative;
   overflow: hidden;
-  min-height: 500px;
+  height: 420px;
+  min-height: 420px;
 }
 .project-image:after,
 .listing-image:after {
@@ -1276,15 +1277,23 @@ footer {
 }
 .listing-card {
   display: grid;
-  grid-template-columns: 1.5fr 0.7fr;
-  min-height: 480px;
+  grid-template-columns: 1.45fr 0.75fr;
+  min-height: 360px;
+  align-items: stretch;
   border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
   background: #fff;
+  box-shadow: 0 10px 30px rgba(62, 3, 3, 0.06);
 }
 .listing-image {
   position: relative;
-  min-height: 450px;
+  height: 360px;
+  min-height: 360px;
+  max-height: 360px;
+  width: 100%;
   overflow: hidden;
+  background: #1a0101;
 }
 .listing-image .status {
   position: absolute;
@@ -2018,67 +2027,290 @@ footer {
 }
 
 /* ========================================================
-   ABOUT PAGE
+   ABOUT PAGE — INTERACTIVE DIAGRAMS & SHAPES
    ======================================================== */
 .about-overview {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-.about-business-block h2 {
-  margin: 20px 0 20px;
-  font-size: clamp(32px, 4vw, 46px);
-  line-height: 1.1;
-}
-.about-business-block p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 16px;
-}
-.about-steps-row {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 36px;
+}
+.about-visual-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.about-visual-header h2 {
+  margin: 14px 0 0;
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.08;
+}
+.about-stat-shapes {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stat-shape-pill {
+  min-width: 132px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(62, 3, 3, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-shape-pill strong {
+  font: 600 28px/1 var(--serif);
+  color: var(--forest);
+}
+.stat-shape-pill span {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.about-diagram-shell {
+  border-radius: 24px;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.cycle-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.cycle-node-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cycle-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.cycle-node:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.cycle-node.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+  box-shadow: 0 14px 32px rgba(62, 3, 3, 0.24);
+}
+.cycle-shape {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  transform: rotate(4deg);
+  display: grid;
+  place-items: center;
+  background: rgba(197, 155, 86, 0.2);
+  color: var(--forest);
+  font: 700 15px/1 var(--sans);
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+.cycle-node.active .cycle-shape {
+  background: var(--gold);
+  color: var(--forest-deep);
+  transform: rotate(0deg);
+}
+.cycle-node-text small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.cycle-node-text strong {
+  display: block;
+  font: 600 20px/1.2 var(--serif);
+  margin-top: 2px;
+}
+.cycle-connector {
+  display: flex;
+  align-items: center;
+  width: 28px;
+  flex-shrink: 0;
+}
+.connector-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(62, 3, 3, 0.25));
+}
+.connector-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.cycle-detail-panel {
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: rgba(62, 3, 3, 0.04);
+  border: 1px dashed rgba(62, 3, 3, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cycle-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.cycle-detail-badge span {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--forest);
+  color: var(--gold);
+}
+.cycle-detail-badge em {
+  font-style: italic;
+  font-family: var(--serif);
+  font-size: 20px;
+}
+.cycle-detail-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.cycle-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cycle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+/* Interactive Blueprint Diagram */
+.about-blueprint-section {
+  padding-top: 0;
+}
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
   align-items: stretch;
 }
-.about-step {
-  border-radius: 16px;
-  padding: 28px 24px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+.blueprint-svg-card {
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, var(--forest-deep), #3e0303);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 22px 50px rgba(62, 3, 3, 0.22);
 }
-.about-step:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(62, 3, 3, 0.14);
+.blueprint-card-head h3 {
+  margin: 10px 0 0;
+  font: 500 28px/1.15 var(--serif);
+  color: #fff;
 }
-.about-step-num {
+.blueprint-svg {
+  width: 100%;
+  height: auto;
   display: block;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.blueprint-caption {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  margin-bottom: 8px;
+  line-height: 1.5;
+  color: var(--cream);
 }
-.about-step h4 {
-  font: 600 20px/1.2 var(--serif);
+.blueprint-caption strong {
+  color: var(--gold);
+}
+.blueprint-layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.blueprint-layer-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.blueprint-layer-btn:hover {
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+.blueprint-layer-btn.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(62, 3, 3, 0.2);
+}
+.layer-num-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(197, 155, 86, 0.2);
   color: var(--forest);
-  margin-bottom: 8px;
+  display: grid;
+  place-items: center;
+  font: 700 13px/1 var(--sans);
+  flex-shrink: 0;
 }
-.about-step p {
-  font-size: 12.5px;
-  line-height: 1.6;
+.blueprint-layer-btn.active .layer-num-badge {
+  background: var(--gold);
+  color: var(--forest-deep);
+}
+.blueprint-layer-btn strong {
+  display: block;
+  font: 600 16px/1.2 var(--serif);
+  margin-bottom: 3px;
+}
+.blueprint-layer-btn span {
+  display: block;
+  font-size: 13.5px;
   color: var(--muted);
-  margin: 0;
+  line-height: 1.4;
 }
-.about-step-arrow {
-  text-align: center;
-  font-size: 22px;
-  color: var(--gold);
-  padding: 6px 0;
-  opacity: 0.7;
+.blueprint-layer-btn.active span {
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* About Owners */
@@ -2241,9 +2473,16 @@ footer {
 
 /* Responsive About */
 @media (max-width: 900px) {
-  .about-overview {
+  .cycle-nodes,
+  .blueprint-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+  }
+  .cycle-connector {
+    display: none;
+  }
+  .about-diagram-shell,
+  .blueprint-svg-card {
+    padding: 22px 18px;
   }
   .about-owner-cards,
   .about-project-snap-grid {
@@ -2561,7 +2800,8 @@ footer {
     min-height: auto;
   }
   .project-image {
-    min-height: 260px;
+    height: 250px;
+    min-height: 250px;
   }
   .project-info {
     padding: 24px 4px;
@@ -2720,7 +2960,9 @@ footer {
     grid-template-columns: 1fr;
   }
   .listing-image {
-    min-height: 250px;
+    height: 240px;
+    min-height: 240px;
+    max-height: 240px;
   }
   .listing-copy {
     padding: 28px 20px 32px;

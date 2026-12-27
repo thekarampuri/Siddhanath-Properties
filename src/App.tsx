@@ -286,11 +286,11 @@ function Footer() {
           </div>
           <div>
             <small>Connect</small>
-            <a href="tel:+919921029149" title="Call Rakesh Sanga">
-              Rakesh Sanga: +91 99210 29149
-            </a>
             <a href="tel:+919850160159" title="Call Umesh Sanga">
               Umesh Sanga: +91 98501 60159
+            </a>
+            <a href="tel:+919921029149" title="Call Rakesh Sanga">
+              Rakesh Sanga: +91 99210 29149
             </a>
             <Link to="/contact">Office & Location Map</Link>
           </div>
@@ -667,7 +667,74 @@ function PageHero({
   );
 }
 
+const ABOUT_CYCLE_STEPS = [
+  {
+    id: "buy",
+    num: "01",
+    label: "Buy",
+    tag: "Acquisition",
+    summary:
+      "Acquire raw land parcels in Solapur growth corridors after deep 7/12 title verification.",
+    pills: ["7/12 Scrutiny", "Title Search", "Prime Corridors"],
+  },
+  {
+    id: "develop",
+    num: "02",
+    label: "Develop",
+    tag: "Infrastructure",
+    summary:
+      "Secure N.A.T.P. sanctions and build internal roads, boundary walls, drainage, and utilities.",
+    pills: ["N.A.T.P. Sanction", "9m Internal Roads", "Utilities & Park"],
+  },
+  {
+    id: "sell",
+    num: "03",
+    label: "Sell & Resell",
+    tag: "Handover",
+    summary: "Register clear sale deeds for new plot buyers and facilitate verified plot resales.",
+    pills: ["Sale Deed Registry", "Direct Handover", "Verified Resale"],
+  },
+];
+
+const PLOT_LAYERS = [
+  {
+    id: "title",
+    num: "01",
+    title: "Clear 7/12 Title",
+    detail: "Complete revenue record audit & bond-verified ownership.",
+  },
+  {
+    id: "natp",
+    num: "02",
+    title: "N.A.T.P. Sanctioned",
+    detail: "Official Town Planning layout & Vastu-aligned plot geometry.",
+  },
+  {
+    id: "roads",
+    num: "03",
+    title: "9m Paved Avenues",
+    detail: "Wide concrete/tar internal roads connecting every single plot.",
+  },
+  {
+    id: "utilities",
+    num: "04",
+    title: "Drainage & Power",
+    detail: "Underground stormwater lines, water conduits & D.P. transformer.",
+  },
+  {
+    id: "wall",
+    num: "05",
+    title: "Gated Perimeter",
+    detail: "Precast compound wall, entrance arch & landscaped park.",
+  },
+];
+
 function About() {
+  const [activeStep, setActiveStep] = useState(0);
+  const [activeLayer, setActiveLayer] = useState("roads");
+  const currentStep = ABOUT_CYCLE_STEPS[activeStep];
+  const currentLayer = PLOT_LAYERS.find((l) => l.id === activeLayer) || PLOT_LAYERS[0];
+
   return (
     <main>
       <PageHero
@@ -679,60 +746,263 @@ function About() {
             <em>Properties</em>
           </>
         }
-        text="A Solapur-based real estate firm — buying, developing, and selling plotted land with full legal clarity."
+        text="Solapur real estate developers — buying, developing, and selling plotted land."
       />
 
+      {/* Interactive Business Cycle Diagram */}
       <section className="section about-overview">
-        <div className="about-business-block reveal">
-          <Eyebrow>Who We Are</Eyebrow>
-          <h2>
-            Land, Bought Right.
-            <br />
-            <em>Sold with Clarity.</em>
-          </h2>
-          <p>
-            Siddhanath Properties is a registered real estate development firm based in Solapur,
-            Maharashtra. We acquire raw land parcels, obtain all necessary government sanctions and
-            N.A.T.P. approvals, develop the site with full infrastructure — internal roads, boundary
-            walls, drainage, and utilities — then sell the finished residential plots directly to
-            buyers.
-          </p>
-          <p>
-            We also facilitate <strong>resale</strong> of previously purchased plots, connecting
-            sellers to serious buyers with verified title records already in place.
-          </p>
+        <div className="about-visual-header reveal">
+          <div>
+            <Eyebrow>How We Work</Eyebrow>
+            <h2>
+              Buy. Develop.
+              <br />
+              <em>Sell &amp; Resell.</em>
+            </h2>
+          </div>
+          <div className="about-stat-shapes">
+            <div className="stat-shape-pill">
+              <strong>100%</strong>
+              <span>Clear Titles</span>
+            </div>
+            <div className="stat-shape-pill">
+              <strong>80+</strong>
+              <span>Plots Delivered</span>
+            </div>
+            <div className="stat-shape-pill">
+              <strong>9m</strong>
+              <span>Internal Roads</span>
+            </div>
+          </div>
         </div>
 
-        <div className="about-steps-row reveal">
-          <div className="about-step glass-card">
-            <span className="about-step-num">01</span>
-            <h4>Buy</h4>
-            <p>We identify and acquire land in high-growth corridors around Solapur.</p>
+        <div className="about-diagram-shell glass-card reveal">
+          <div className="cycle-nodes" role="tablist" aria-label="Business lifecycle">
+            {ABOUT_CYCLE_STEPS.map((step, idx) => (
+              <div className="cycle-node-group" key={step.id}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === idx}
+                  className={`cycle-node ${activeStep === idx ? "active" : ""}`}
+                  onClick={() => setActiveStep(idx)}
+                >
+                  <span className="cycle-shape">{step.num}</span>
+                  <div className="cycle-node-text">
+                    <small>{step.tag}</small>
+                    <strong>{step.label}</strong>
+                  </div>
+                </button>
+                {idx < ABOUT_CYCLE_STEPS.length - 1 && (
+                  <div className="cycle-connector" aria-hidden="true">
+                    <span className="connector-line" />
+                    <span className="connector-dot" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-          <div className="about-step-arrow">→</div>
-          <div className="about-step glass-card">
-            <span className="about-step-num">02</span>
-            <h4>Develop</h4>
-            <p>Obtain N.A.T.P. sanctions, lay internal roads, install utilities.</p>
-          </div>
-          <div className="about-step-arrow">→</div>
-          <div className="about-step glass-card">
-            <span className="about-step-num">03</span>
-            <h4>Sell &amp; Resell</h4>
-            <p>Register clear title deeds for new buyers and assist with plot resale.</p>
+
+          <div className="cycle-detail-panel" role="tabpanel">
+            <div className="cycle-detail-badge">
+              <span>Stage {currentStep.num}</span>
+              <em>{currentStep.label}</em>
+            </div>
+            <p>{currentStep.summary}</p>
+            <div className="cycle-pills">
+              {currentStep.pills.map((pill) => (
+                <span key={pill} className="cycle-pill">
+                  <Icon name="check" size={12} />
+                  {pill}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="statement-section">
-        <div className="reveal">
-          <Eyebrow light>Our Principle</Eyebrow>
-          <blockquote>
-            Legal clarity first. Infrastructure before handover. Trust at every step.
-          </blockquote>
+      {/* Interactive Architectural Plot Anatomy Diagram */}
+      <section className="section about-blueprint-section">
+        <div className="blueprint-grid reveal">
+          <div className="blueprint-svg-card">
+            <div className="blueprint-card-head">
+              <Eyebrow light>Interactive Layout Blueprint</Eyebrow>
+              <h3>What Goes Into Every Plot</h3>
+            </div>
+            <svg
+              viewBox="0 0 420 260"
+              className="blueprint-svg"
+              role="img"
+              aria-label="Interactive architectural plot layout diagram"
+            >
+              {/* Outer Compound Wall */}
+              <rect
+                x="18"
+                y="18"
+                width="384"
+                height="224"
+                rx="14"
+                fill="rgba(255,255,255,0.03)"
+                stroke={activeLayer === "wall" ? "#c59b56" : "rgba(255,255,255,0.25)"}
+                strokeWidth={activeLayer === "wall" ? "3" : "1.5"}
+                strokeDasharray={activeLayer === "wall" ? "none" : "6 4"}
+                onClick={() => setActiveLayer("wall")}
+                style={{ cursor: "pointer" }}
+              />
+              {/* 9m Internal Road */}
+              <rect
+                x="32"
+                y="112"
+                width="356"
+                height="36"
+                rx="4"
+                fill={activeLayer === "roads" ? "rgba(197,155,86,0.35)" : "rgba(255,255,255,0.1)"}
+                stroke={activeLayer === "roads" ? "#c59b56" : "rgba(255,255,255,0.25)"}
+                strokeWidth={activeLayer === "roads" ? "2" : "1"}
+                onClick={() => setActiveLayer("roads")}
+                style={{ cursor: "pointer" }}
+              />
+              <line
+                x1="44"
+                y1="130"
+                x2="376"
+                y2="130"
+                stroke="#c59b56"
+                strokeWidth="1.5"
+                strokeDasharray="10 8"
+                opacity={activeLayer === "roads" ? 1 : 0.45}
+                pointerEvents="none"
+              />
+              {/* Underground Drainage & Power Conduit Line */}
+              <line
+                x1="36"
+                y1="154"
+                x2="384"
+                y2="154"
+                stroke={activeLayer === "utilities" ? "#5eead4" : "rgba(255,255,255,0.3)"}
+                strokeWidth={activeLayer === "utilities" ? "3" : "1.5"}
+                strokeDasharray="4 4"
+                onClick={() => setActiveLayer("utilities")}
+                style={{ cursor: "pointer" }}
+              />
+              <circle
+                cx="374"
+                cy="154"
+                r="7"
+                fill={activeLayer === "utilities" ? "#5eead4" : "#c59b56"}
+                onClick={() => setActiveLayer("utilities")}
+                style={{ cursor: "pointer" }}
+              />
+              {/* Top Row Demarcated Plots (N.A.T.P.) */}
+              {[0, 1, 2, 3].map((i) => (
+                <rect
+                  key={`top-${i}`}
+                  x={34 + i * 88}
+                  y="34"
+                  width="78"
+                  height="68"
+                  rx="6"
+                  fill={
+                    activeLayer === "natp" || activeLayer === "title"
+                      ? "rgba(197,155,86,0.22)"
+                      : "rgba(255,255,255,0.06)"
+                  }
+                  stroke={
+                    activeLayer === "natp" || activeLayer === "title"
+                      ? "#c59b56"
+                      : "rgba(255,255,255,0.22)"
+                  }
+                  strokeWidth={activeLayer === "natp" || activeLayer === "title" ? "2" : "1"}
+                  onClick={() => setActiveLayer(i % 2 === 0 ? "title" : "natp")}
+                  style={{ cursor: "pointer" }}
+                />
+              ))}
+              {/* Bottom Row Plots + Park */}
+              {[0, 1, 2].map((i) => (
+                <rect
+                  key={`bot-${i}`}
+                  x={34 + i * 88}
+                  y="164"
+                  width="78"
+                  height="62"
+                  rx="6"
+                  fill={
+                    activeLayer === "natp" || activeLayer === "title"
+                      ? "rgba(197,155,86,0.22)"
+                      : "rgba(255,255,255,0.06)"
+                  }
+                  stroke={
+                    activeLayer === "natp" || activeLayer === "title"
+                      ? "#c59b56"
+                      : "rgba(255,255,255,0.22)"
+                  }
+                  strokeWidth={activeLayer === "natp" || activeLayer === "title" ? "2" : "1"}
+                  onClick={() => setActiveLayer("natp")}
+                  style={{ cursor: "pointer" }}
+                />
+              ))}
+              {/* Landscaped Open Park */}
+              <rect
+                x="298"
+                y="164"
+                width="86"
+                height="62"
+                rx="8"
+                fill={activeLayer === "wall" ? "rgba(74,222,128,0.25)" : "rgba(74,222,128,0.12)"}
+                stroke="rgba(74,222,128,0.45)"
+                strokeWidth="1.5"
+                onClick={() => setActiveLayer("wall")}
+                style={{ cursor: "pointer" }}
+              />
+              <text
+                x="341"
+                y="199"
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.85)"
+                fontSize="10"
+                fontWeight="600"
+                pointerEvents="none"
+              >
+                PARK
+              </text>
+              <text
+                x="210"
+                y="134"
+                textAnchor="middle"
+                fill="#ffffff"
+                fontSize="10"
+                letterSpacing="2"
+                fontWeight="600"
+                pointerEvents="none"
+              >
+                9M INTERNAL AVENUE
+              </text>
+            </svg>
+            <div className="blueprint-caption">
+              <strong>{currentLayer.title}:</strong> {currentLayer.detail}
+            </div>
+          </div>
+
+          <div className="blueprint-layers-list">
+            {PLOT_LAYERS.map((layer) => (
+              <button
+                key={layer.id}
+                type="button"
+                className={`blueprint-layer-btn ${activeLayer === layer.id ? "active" : ""}`}
+                onClick={() => setActiveLayer(layer.id)}
+              >
+                <span className="layer-num-badge">{layer.num}</span>
+                <div>
+                  <strong>{layer.title}</strong>
+                  <span>{layer.detail}</span>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
+      {/* Founders: Umesh Sanga #1, Rakesh Sanga #2 */}
       <section className="section about-owners">
         <SectionTitle
           eyebrow="The Founders"
@@ -740,22 +1010,16 @@ function About() {
             <>
               Family-led.
               <br />
-              <em>Expert by profession.</em>
+              <em>Clear &amp; Direct.</em>
             </>
           }
-          text="Siddhanath Properties is founded and operated by the Sanga family, combining legal expertise with on-ground development."
         />
         <div className="about-owner-cards reveal">
           <article className="about-owner-card glass-card">
             <div className="about-owner-avatar">US</div>
             <div className="about-owner-info">
               <h3>Umesh Sanga</h3>
-              <span className="about-owner-role">Director — Legal Due Diligence</span>
-              <p>
-                Heads the legal side of every development. With the expertise of{" "}
-                <strong>Sanga Bond Writer</strong>, he personally handles 7/12 land records, title
-                scrutiny, sale deeds, and property registration for every plot sold.
-              </p>
+              <span className="about-owner-role">Director — Legal &amp; Sanga Bond Writer</span>
               <a href="tel:+919850160159" className="about-owner-phone">
                 <Icon name="phone" size={13} />
                 <span>+91 98501 60159</span>
@@ -767,11 +1031,6 @@ function About() {
             <div className="about-owner-info">
               <h3>Rakesh Sanga</h3>
               <span className="about-owner-role">Director — Acquisition &amp; Development</span>
-              <p>
-                Leads site selection, land acquisition, government approval processes, and civil
-                execution. He ensures all infrastructure is complete before any plot is handed over
-                to buyers.
-              </p>
               <a href="tel:+919921029149" className="about-owner-phone">
                 <Icon name="phone" size={13} />
                 <span>+91 99210 29149</span>
@@ -782,25 +1041,11 @@ function About() {
       </section>
 
       <section className="section about-projects-snap">
-        <SectionTitle
-          eyebrow="Our Projects"
-          title={
-            <>
-              Plotted Communities
-              <br />
-              <em>in Solapur.</em>
-            </>
-          }
-          text="Every project is N.A.T.P. sanctioned, infrastructure-ready, and legally registered."
-        />
         <div className="about-project-snap-grid reveal">
           <div className="about-project-snap glass-card">
             <span className="snap-badge sold">Delivered · 100% Sold Out</span>
             <h4>Yuvaraj Premium</h4>
-            <p>
-              Swaminarayan Gurukul Road, Kumbhari, Solapur. Fully developed &amp; registered plotted
-              community with 9m internal roads and all utilities.
-            </p>
+            <p>Swaminarayan Gurukul Road, Kumbhari, Solapur.</p>
             <Link to="/projects/yuvaraj-premium" className="snap-link">
               View project <Icon name="arrow" size={13} />
             </Link>
@@ -808,10 +1053,7 @@ function About() {
           <div className="about-project-snap glass-card upcoming-snap">
             <span className="snap-badge coming">Coming Soon</span>
             <h4>Phase II Development</h4>
-            <p>
-              Our next residential layout in a prime growth corridor of Solapur. Currently in
-              acquisition and legal due diligence phase.
-            </p>
+            <p>Upcoming N.A.T.P. residential layout in Solapur.</p>
             <a
               href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
                 "Hello Siddhanath Properties, I would like to join the waitlist for Phase II.",
@@ -1033,12 +1275,12 @@ const YUVARAJ_TIMELINE: TimelineStage[] = [
     duration: "Month 01 – 02",
     title: "Land Demarcation & Title Clearance",
     description:
-      "Initiated with rigorous legal due diligence, title clearance, and high-precision electronic total-station surveying. The entire boundary perimeter on Swaminarayan Gurukul Road was verified and marked with durable concrete boundary milestones.",
+      "Initiated with rigorous legal due diligence, title clearance, and total-station surveying. The entire perimeter along Swaminarayan Gurukul Road was verified and enclosed with a precast boundary compound wall.",
     status: "Completed",
-    image: "/20260907_121205.jpg",
-    imageAlt: "Actual on-site perimeter survey & concrete boundary pegging",
+    image: "/20260907_121359.jpg",
+    imageAlt: "Cleared site perimeter enclosed by precast boundary compound wall",
     imageCaption:
-      "Initial perimeter survey & clear title demarcation on Swaminarayan Gurukul Road.",
+      "Verified site boundary enclosed by precast compound wall along Swaminarayan Gurukul Road.",
     highlights: [
       "100% Clear & marketable title deed verification",
       "Statutory non-agricultural (NA) sanctioning",
@@ -1055,8 +1297,8 @@ const YUVARAJ_TIMELINE: TimelineStage[] = [
       "Comprehensive architectural town planning optimizing plot dimensions according to Vastu Shastra principles. Every individual plot was given road-touch frontage on wide 9m internal avenues, with dedicated reserves for green parks and civic utilities.",
     status: "Completed",
     image: "/yuvaraj-masterplan.jpeg",
-    imageAlt: "Town Planning department sanctioned layout and masterplan drawings",
-    imageCaption: "Town planning sanctioned layout with 100% Vastu-aligned residential plots.",
+    imageAlt: "Town Planning department sanctioned 3D layout and 80-plot masterplan",
+    imageCaption: "Town planning sanctioned 3D masterplan with 80 Vastu-aligned residential plots.",
     highlights: [
       "Town Planning department sanctioned layout",
       "East-West Vastu-aligned individual plot geometry",
@@ -1070,11 +1312,11 @@ const YUVARAJ_TIMELINE: TimelineStage[] = [
     duration: "Month 05 – 07",
     title: "Site Grading, Levelling & Compaction",
     description:
-      "Heavy earthmoving machinery deployed for topsoil excavation, cut-and-fill slope grading, and heavy vibratory roller subgrade compaction. Engineered slope contours were shaped to ensure flawless natural rainwater runoff without waterlogging.",
+      "Heavy earthmoving machinery deployed for topsoil excavation, cut-and-fill slope grading, and subgrade compaction. Engineered slope contours were shaped across the plot blocks and road corridors to ensure natural rainwater runoff.",
     status: "Completed",
-    image: "/20260907_121359.jpg",
-    imageAlt: "Graded plot topography and cleared internal road pathways",
-    imageCaption: "Earthwork grading and heavy-duty vibratory compaction of internal road beds.",
+    image: "/20260907_121403.jpg",
+    imageAlt: "Levelled plot subgrades and internal road corridor beside the boundary wall",
+    imageCaption: "Levelled plot blocks, compacted road corridor, and full-length boundary wall.",
     highlights: [
       "Extensive cut-and-fill site levelling",
       "Heavy vibratory roller compaction for rock-solid subgrade foundation",
@@ -1088,11 +1330,12 @@ const YUVARAJ_TIMELINE: TimelineStage[] = [
     duration: "Month 08 – 10",
     title: "Concealed Drainage & Water Conduits",
     description:
-      "Trenching and laying of heavy-gauge RCC underground stormwater drainage pipelines with precast inspection chambers. Dedicated underground pipeline networks and service crossing conduits were embedded to prevent road cutting in the future.",
+      "Trenching and laying of underground stormwater drainage pipelines with precast inspection chambers. Dedicated water supply pipeline connections and service conduits were embedded alongside each plot.",
     status: "Completed",
-    image: "/20260907_121343.jpg",
-    imageAlt: "Concrete curbs and stormwater drainage installation along internal avenues",
-    imageCaption: "Underground stormwater drainage networks and utility conduit cross-culverts.",
+    image: "/20260907_121515.jpg.jpeg",
+    imageAlt: "Precast drainage chamber and water pipeline installation beside internal road",
+    imageCaption:
+      "Underground stormwater inspection chamber and plot water pipeline infrastructure.",
     highlights: [
       "Heavy-duty underground stormwater drainage",
       "Direct water connection conduit stubs per plot",
@@ -1106,15 +1349,15 @@ const YUVARAJ_TIMELINE: TimelineStage[] = [
     duration: "Month 11 – 13",
     title: "9m Paved Internal Roads & D.P. Transformer",
     description:
-      "Construction of 9-meter wide internal roads with granular sub-base, wet mix macadam, and smooth blacktop tar surfacing framed with concrete curbs. A dedicated high-capacity D.P. electrical transformer was energized and the secure gated perimeter wall completed.",
+      "Construction of 9-meter wide paved internal concrete roads framed with precast compound walls and plot markings. A dedicated D.P. electrical transformer and streetlight infrastructure were installed across the layout.",
     status: "Completed",
-    image: "/20260907_121333.jpg",
-    imageAlt: "Finished 9-meter wide asphalt road with curbs at Yuvaraj Premium",
-    imageCaption: "Finished 9-meter wide paved road network and dedicated power transformer.",
+    image: "/20260907_121453.jpg.jpeg",
+    imageAlt: "Finished 9-meter wide internal concrete road with boundary wall and trees",
+    imageCaption: "Finished 9-meter wide internal concrete avenue lined with precast walling.",
     highlights: [
-      "9m wide smooth asphalt-paved internal roads",
+      "9m wide smooth paved internal roads",
       "Dedicated D.P. electrical transformer station",
-      "Reinforced security perimeter compound wall with entrance arch",
+      "Reinforced security perimeter compound wall",
     ],
   },
   {
@@ -1122,18 +1365,18 @@ const YUVARAJ_TIMELINE: TimelineStage[] = [
     stageNumber: "06",
     phase: "Stage 06 · Landscaping & Handover",
     duration: "Month 14 – 15",
-    title: "LED Streetlights, Landscaping & Handover",
+    title: "Entrance Arch, Landscaping & Handover",
     description:
-      "Completion of lush avenue tree plantations, installation of energy-saving warm LED streetlights on every corner, boundary stones placed at each plot, and final physical handover of 100% sold-out plots to buyers with clear title deed registry.",
+      "Completion of the signature Yuvaraj Premium entrance arch with security gates, avenue tree plantations, LED streetlights, and final physical handover of 100% sold-out plots to buyers with clear title deed registry.",
     status: "Delivered",
-    image: "/20260907_121515.jpg.jpeg",
-    imageAlt: "Completed delivered plots with electric poles and clear boundaries",
+    image: "/20260907_121333.jpg",
+    imageAlt: "Completed Yuvaraj Premium entrance arch, white gates, and paved avenue",
     imageCaption:
-      "Lush avenue plantations, LED illumination, and 100% sold out possession handover.",
+      "Completed Yuvaraj Premium entrance arch, avenue plantations, and 100% sold handover.",
     highlights: [
-      "Avenue tree plantations & landscaped recreational park",
-      "Pole-mounted smart LED streetlights throughout",
-      "100% sold out & registered possession handover to happy owners",
+      "Signature entrance arch with gated security",
+      "Avenue tree plantations & LED streetlights throughout",
+      "100% sold out & registered possession handover to owners",
     ],
   },
 ];
@@ -2070,7 +2313,6 @@ const DIRECTORS_CONTACT = [
     phone: "+91 98501 60159",
     tel: "919850160159",
     initials: "US",
-    specialty: "7/12 land records, title deeds, documentation & registry",
   },
   {
     name: "Rakesh Sanga",
@@ -2078,7 +2320,6 @@ const DIRECTORS_CONTACT = [
     phone: "+91 99210 29149",
     tel: "919921029149",
     initials: "RS",
-    specialty: "Site visits, plot dimensions, sanctions & layout bookings",
   },
 ];
 
@@ -2188,7 +2429,6 @@ function Contact() {
                       <span className="director-role">{director.role}</span>
                     </div>
                   </div>
-                  <p className="director-specialty">{director.specialty}</p>
                   <div className="director-actions">
                     <a href={`tel:+${director.tel}`} className="director-action-btn call-btn">
                       <Icon name="phone" size={13} />
